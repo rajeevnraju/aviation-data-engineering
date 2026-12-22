@@ -1,0 +1,32 @@
+FROM apache/airflow:2.10.5-python3.12
+
+USER root
+
+# Install Java
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    openjdk-17-jre-headless procps && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# Configure Java
+ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+ENV PATH="${JAVA_HOME}/bin:${PATH}"
+
+# Configure local Spark
+ENV SPARK_LOCAL_IP=127.0.0.1
+ENV PYSPARK_PYTHON=python3
+
+USER airflow
+
+# Install PySpark and Airflow Spark Provider
+RUN python -m pip install --no-cache-dir \
+    "apache-airflow==2.10.5" \
+    "pyspark==3.5.5" \
+    "apache-airflow-providers-apache-spark==5.0.0"
+
+# Validate installation
+RUN java -version && \
+    python -c "import pyspark; print(pyspark.__version__)" && \
+    python -c "from airflow.providers.apache.spark.operators.spark_submit import SparkSubmitOperator" && \
+    spark-submit --version

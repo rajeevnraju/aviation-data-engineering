@@ -1,0 +1,83 @@
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Airflow runtime
+logs/
+airflow.db
+*.log
+
+# Spark runtime and dependencies
+*.jar
+*.zip
+*.tar
+*.gz
+checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Backup files
+*.bak
+*.backup.yml
+*.before-*.yml
+
+# Generated output
+output/
+.parquet.crc
+
+# IDE
+.idea/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Spark dependency cache
+ivy-cache/
+.ivy2/
+.m2/
+
+# Airflow runtime
+airflow/logs/
+airflow/airflow.db
+
+# Kafka generated files
+kafka-connect/validation-result.json
+
+# Backup configurations
+docker-compose.before-*.yml
+docker-compose.*.before-*.yml
+docker-compose.*.backup.yml
+
+# Unnecessary file
+/26.3.1
+
+# Generated Spark output
+data/processed/
+*.crc
+_SUCCESS
+*.backup.py
+
+# Aircraft parts generated output
+aircraft_parts/data/processed/
+
+# Pharmaceutical DAGs belong in the pharma repository
+airflow/dags/pharma/
+
+# Backup scripts and Spark metadata
+*.backup.py
+*.crc
+_SUCCESS
